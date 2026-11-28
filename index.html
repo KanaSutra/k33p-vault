@@ -468,8 +468,9 @@
   </div>
 
   <script>
-    const VALID_CODES = ["1236", "420", "2026", "777", "1992"];
-    
+    const FALLBACK_CODES = ["1236", "420", "2026", "777", "1992"];
+    let vaultHashSet = new Set();
+
     let currentInput = "";
     const displayElement = document.getElementById("display-input");
     const terminal = document.getElementById("gate-terminal");
@@ -478,13 +479,58 @@
     const failureModal = document.getElementById("failure-modal");
     const victoryModal = document.getElementById("victory-modal");
 
-    function updateDisplay() {
-      displayElement.textContent = currentInput.padEnd(4, "-");
+    function extractHexHashes(data) {
+      const found = [];
+      const hexRe = /^[a-f0-9]{64}$/i;
+      function walk(node) {
+        if (!node) return;
+        if (typeof node === "string") {
+          const clean = node.trim().toLowerCase();
+          if (hexRe.test(clean)) found.push(clean);
+        } else if (Array.isArray(node)) {
+          node.forEach(walk);
+        } else if (typeof node === "object") {
+          Object.values(node).forEach(walk);
+        }
+      }
+      walk(data);
+      return found;
     }
 
-    function pressKey(num) {
-      if (currentInput.length < 6) {
-        currentInput += num;
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function loadVaultHashes() {
+      try {
+        const res = await fetch("vault_hashes.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        extractHexHashes(data).forEach((h) => vaultHashSet.add(h));
+      } catch (err) {
+        console.warn("Could not load vault_hashes.json:", err);
+      }
+
+      for (const code of FALLBACK_CODES) {
+        vaultHashSet.add(await sha256Hex(code.toUpperCase()));
+      }
+    }
+
+    loadVaultHashes();
+
+    function updateDisplay() {
+      displayElement.textContent = currentInput ? currentInput : "----";
+    }
+
+    function pressKey(ch) {
+      const clean = String(ch).toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      if (!clean) return;
+      if (currentInput.length < 24) {
+        currentInput += clean;
         updateDisplay();
       }
     }
@@ -501,16 +547,39 @@
 
     window.addEventListener("keydown", (e) => {
       if (terminal.classList.contains("hidden")) return;
-      if (e.key >= "0" && e.key <= "9") pressKey(e.key);
-      if (e.key === "Backspace") deleteKey();
-      if (e.key === "Enter") verifyAccessCode();
-      if (e.key === "Escape") clearInput();
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/^[a-zA-Z0-9-]$/.test(e.key)) {
+        e.preventDefault();
+        pressKey(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        deleteKey();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        verifyAccessCode();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        clearInput();
+      }
     });
 
-    function verifyAccessCode() {
-      if (!currentInput) return;
+    async function verifyAccessCode() {
+      const raw = currentInput.trim().toUpperCase();
+      if (!raw) return;
 
-      const isCorrect = VALID_CODES.includes(currentInput.trim());
+      const candidates = new Set([
+        raw,
+        raw.replace(/-/g, ""),
+      ]);
+
+      let isCorrect = false;
+      for (const candidate of candidates) {
+        const digest = await sha256Hex(candidate);
+        if (vaultHashSet.has(digest)) {
+          isCorrect = true;
+          break;
+        }
+      }
 
       terminal.classList.add("hidden");
 
@@ -548,7 +617,7 @@
         const track = document.getElementById("vault-audio");
         if (track) {
           track.currentTime = 0;
-          track.play().catch(e => console.log("Autoplay waiting for direct interaction:", e));
+          track.play().catch((e) => console.log("Autoplay waiting for direct interaction:", e));
         }
       };
     }
@@ -564,7 +633,7 @@
         track.pause();
         track.currentTime = 0;
       }
-      
+
       hudStatus.textContent = "STANDBY // ESCAPE OVERRIDE READY";
       hudStatus.style.color = "var(--neon-cyan)";
 
