@@ -1,0 +1,257 @@
+{
+  "album": "The Premonition (Epiphany M3)",
+  "generated_at": "2026-11-27_114744",
+  "total_editions": 50,
+  "valid_hashes": [
+    {
+      "book_number": 1,
+      "sha256": "f6272fc843a1c1479dab17449d9d80884185557932fba0df54632547d68f2411",
+      "claimed": false
+    },
+    {
+      "book_number": 2,
+      "sha256": "516a78e756ebffeda65a177a81f9a9807bcef1b48275548a7ca8400f83085b79",
+      "claimed": false
+    },
+    {
+      "book_number": 3,
+      "sha256": "3e5788532929b4e6ae60b29dd9470b5c7981e6439a8de2ec0e149cc5bfb409c4",
+      "claimed": false
+    },
+    {
+      "book_number": 4,
+      "sha256": "d0aff0fc3f1631bfc2dd4a7e5e0c7e894df785a405785b821e7969cc18fe97a8",
+      "claimed": false
+    },
+    {
+      "book_number": 5,
+      "sha256": "00247d2fdc4ba58238e1bcf12c866a25140587865135cf49e147990408059c71",
+      "claimed": false
+    },
+    {
+      "book_number": 6,
+      "sha256": "c08129201620ae21ef366a324b9da7f0f7315af8304bfd6c6b6c2af7ece78261",
+      "claimed": false
+    },
+    {
+      "book_number": 7,
+      "sha256": "e5b1f94c531e55bb1fa877e5c8dd1982ff942b2e974892b805093cdf84d53f6a",
+      "claimed": false
+    },
+    {
+      "book_number": 8,
+      "sha256": "7f1b5f968c2e07dbe5b5dae1e8236b267621fae5be1bf891c3d16c59211851de",
+      "claimed": false
+    },
+    {
+      "book_number": 9,
+      "sha256": "d6d668bf4ff6c02f0a54e6e90c2bf2ba60a0dd3f851606ff40c7f782fe722562",
+      "claimed": false
+    },
+    {
+      "book_number": 10,
+      "sha256": "746923e2e842407a24bf0a3255620fc204780ffce573dc2b7ff953f1b07c788f",
+      "claimed": false
+    },
+    {
+      "book_number": 11,
+      "sha256": "9946b5447b324845240f5e7554731c15e34277a0ceffbb5010d84462ef757b8b",
+      "claimed": false
+    },
+    {
+      "book_number": 12,
+      "sha256": "54169383f4b70f90a943c6174ac98871ac51d1872eb7b70ba1c1d48c8948dcf9",
+      "claimed": false
+    },
+    {
+      "book_number": 13,
+      "sha256": "4f50079632181f3bf17eae832290e6adcad5b2d8639365e63ae94908c29e7dae",
+      "claimed": false
+    },
+    {
+      "book_number": 14,
+      "sha256": "130a4e8b90cda615c472968aaed207348034831bc5fa64362dd44927a49cb8f7",
+      "claimed": false
+    },
+    {
+      "book_number": 15,
+      "sha256": "2474a0846797c2adf44ac909655dc67948dfa9eb09fc34955ec2b259e66a1373",
+      "claimed": false
+    },
+    {
+      "book_number": 16,
+      "sha256": "0bf20b66ab12cf91a045df8d1ee138fded89fb3629baca040d8f3705cf41b790",
+      "claimed": false
+    },
+    {
+      "book_number": 17,
+      "sha256": "5e977abb37fc5be37c83a91c59ca0ba1afa2244c00c8f7e174f65e504767fc02",
+      "claimed": false
+    },
+    {
+      "book_number": 18,
+      "sha256": "b3b1ca30a079f0039dadf8f05a13f86513fdda442978065438ce5b8a8fa22e49",
+      "claimed": false
+    },
+    {
+      "book_number": 19,
+      "sha256": "94d10c67b8cb3c5e94d65a74cf6d048e34a22ddb2e3fdea37da14de2657bfc7f",
+      "claimed": false
+    },
+    {
+      "book_number": 20,
+      "sha256": "eeacf91850b328e9f9aeba349273f8b4b3b72fcc3aebdfa4c535533918211e94",
+      "claimed": false
+    },
+    {
+      "book_number": 21,
+      "sha256": "224118aad14d284ee26753766d308bfc2e767c79b19b884e294ee2ff277bc8d0",
+      "claimed": false
+    },
+    {
+      "book_number": 22,
+      "sha256": "a0e23b6f13fe317f625d42c84cace51932497e9209db6b33865bf7361f31dd1d",
+      "claimed": false
+    },
+    {
+      "book_number": 23,
+      "sha256": "1c8b7d204c60506e4f7e2d9a5ce810c96f809c1631a5894c86c26176505fed4e",
+      "claimed": false
+    },
+    {
+      "book_number": 24,
+      "sha256": "316228de1785bf8fb7aa5d2da527580961845a3906ad6d353918ad763610c289",
+      "claimed": false
+    },
+    {
+      "book_number": 25,
+      "sha256": "683d410afbb784b7073274be5196ef87b9b54252d5baa18663dfd721885517d9",
+      "claimed": false
+    },
+    {
+      "book_number": 26,
+      "sha256": "e3d53c735c6a9f30ea14df3c930597ea0467f9c0efac3080d57736506ed272cb",
+      "claimed": false
+    },
+    {
+      "book_number": 27,
+      "sha256": "3a672920aaafb941c77e09b54e71d13c8e94618896af7268aaa97a5c8f5bc1e7",
+      "claimed": false
+    },
+    {
+      "book_number": 28,
+      "sha256": "ab8370b2ebcb7e79215a25958b5f15a9118697606396a59b170416b4ca181f9c",
+      "claimed": false
+    },
+    {
+      "book_number": 29,
+      "sha256": "1a63aadcd5b928ed50e5ff645450a6870ce427a0663da8cdb5cef1ab9d9c43df",
+      "claimed": false
+    },
+    {
+      "book_number": 30,
+      "sha256": "4f52f1496963ebe7d1de921d8dfbaeb78059a4e1d27b20724675764d2399299f",
+      "claimed": false
+    },
+    {
+      "book_number": 31,
+      "sha256": "b739bb6555a1c52b4b1b9809cd61f02989938e67f187420f7ced1c2764a91f96",
+      "claimed": false
+    },
+    {
+      "book_number": 32,
+      "sha256": "3d1322a2d9ac40766a888f9e59bc97487dd4214cad066da66243e5d63499285e",
+      "claimed": false
+    },
+    {
+      "book_number": 33,
+      "sha256": "69db2859cf15977d6793d26dfc42de7301fe89208616a187212ac554e999fe53",
+      "claimed": false
+    },
+    {
+      "book_number": 34,
+      "sha256": "8196b9de3b6bd11523f188370db2863bd852e94f607bafff1da619f782062d0d",
+      "claimed": false
+    },
+    {
+      "book_number": 35,
+      "sha256": "5437d6d680c3473b748be312be12b5335ae888ec86038386e6fc25de4724acca",
+      "claimed": false
+    },
+    {
+      "book_number": 36,
+      "sha256": "4d34553224fd3814f50a64111de2b2c7326c8336737d073f2ad95358cf1619f0",
+      "claimed": false
+    },
+    {
+      "book_number": 37,
+      "sha256": "fbbe8bf6cb7dff6997dbf8cb1fdfc9044e30a9eb860161a55e569e0a0b6112c1",
+      "claimed": false
+    },
+    {
+      "book_number": 38,
+      "sha256": "9f5d7494d25c7f5666f4fbd686623adb7b9ff975b82d51ec8d01a7c9aa6e4cb1",
+      "claimed": false
+    },
+    {
+      "book_number": 39,
+      "sha256": "d906b02429d5391af1624d70965baf4f2e328dfc8001363303a0a2b6ee1bd2f4",
+      "claimed": false
+    },
+    {
+      "book_number": 40,
+      "sha256": "fee506239566989bb90a749c94d3bb477b4d66f171f255c9edfdb626a99fd9e7",
+      "claimed": false
+    },
+    {
+      "book_number": 41,
+      "sha256": "1de01c4454399fada36bb16d7df092ca8f69e7958971fe2b32c514499faba8b7",
+      "claimed": false
+    },
+    {
+      "book_number": 42,
+      "sha256": "cfd7b52b4897e80b5c2037c4e99638cdf5db240c1a332fe9f47b43435dcf8dfb",
+      "claimed": false
+    },
+    {
+      "book_number": 43,
+      "sha256": "5ae4e9557d79c67090085443c248c5cb00e628b0edb0121e46923f067a6d3990",
+      "claimed": false
+    },
+    {
+      "book_number": 44,
+      "sha256": "6ce436b8b1dbec24018271bb988769b934686ed5a3292b915cce55b32e02f698",
+      "claimed": false
+    },
+    {
+      "book_number": 45,
+      "sha256": "f6f7add1db87771518f67cbd8c2163676584146aa9412371f39ec1d58d869017",
+      "claimed": false
+    },
+    {
+      "book_number": 46,
+      "sha256": "ef8ec7af001c3d169925f903ec141b2d1b20f8b5346d08776aee749855aa241b",
+      "claimed": false
+    },
+    {
+      "book_number": 47,
+      "sha256": "b92e4ae0cd52d14f372b3fe61d9c999553214847b36e34ad7304f27396923121",
+      "claimed": false
+    },
+    {
+      "book_number": 48,
+      "sha256": "37bf12cd55425c1a6c2bfac955f4a59ee6ec9ad2ba35fff6ac786d8d5e0ef757",
+      "claimed": false
+    },
+    {
+      "book_number": 49,
+      "sha256": "53b2b0c32134350ec3e76282c3a9ae4d639fb6259ee8fe969fcc93b3e6bfb48d",
+      "claimed": false
+    },
+    {
+      "book_number": 50,
+      "sha256": "8c3198acedb8fec2083621cb24feee243ce53bfebe2b72ab25bf67c2aad40d3e",
+      "claimed": false
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K33P Vault - The Premonition</title>
+    <style>
+        :root {
+            --k33p-red: #CC0000;
+            --k33p-dark: #1a1a1a;
+            --k33p-text: #e0e0e0;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--k33p-dark);
+            color: var(--k33p-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><line x1="50" y1="0" x2="0" y2="50" stroke="%23333" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+        .vault-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 3px solid var(--k33p-red);
+            padding: 40px;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(204, 0, 0, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+        @keyframes pulse {
+            from { box-shadow: 0 0 15px rgba(204, 0, 0, 0.3); }
+            to { box-shadow: 0 0 30px rgba(204, 0, 0, 0.7); }
+        }
+        h1 {
+            color: var(--k33p-red);
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            color: var(--k33p-text);
+            font-weight: normal;
+            font-size: 1.1em;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #333;
+            border: 1px solid var(--k33p-red);
+            color: var(--k33p-text);
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        button {
+            background-color: var(--k33p-red);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff3333;
+        }
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-height: 40px;
+        }
+        .success {
+            background-color: rgba(0, 200, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+        .failure {
+            background-color: rgba(204, 0, 0, 0.2);
+            color: var(--k33p-red);
+            border: 1px solid var(--k33p-red);
+        }
+    </style>
+</head>
+<body>
+
+<div class="vault-container">
+    <h1>K33P LAB VAULT</h1>
+    <h2>The Premonition Lyric Access</h2>
+    <p>Enter your unique 4-part, uppercase code to unlock exclusive content.</p>
+    
+    <input type="text" id="codeInput" placeholder="e.g., PREM-JZNL-59GN" maxlength="16">
+    <button onclick="checkCode()">UNLOCK CONTENT</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    const HASH_DB_URL = 'vault_hashes.json';
+
+    /**
+     * Converts a string to an ArrayBuffer
+     * @param {string} str 
+     * @returns {ArrayBuffer}
+     */
+    function strToBuffer(str) {
+        return new TextEncoder().encode(str);
+    }
+
+    /**
+     * Converts an ArrayBuffer to a hexadecimal string
+     * @param {ArrayBuffer} buffer 
+     * @returns {string}
+     */
+    function bufferToHex(buffer) {
+        return Array.from(new Uint8Array(buffer))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    /**
+     * Hashes a string using SHA-256 via Web Crypto API
+     * @param {string} code 
+     * @returns {Promise<string>} Hexadecimal hash string
+     */
+    async function hashCode(code) {
+        try {
+            const buffer = strToBuffer(code.toUpperCase());
+            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+            return bufferToHex(hashBuffer);
+        } catch (error) {
+            console.error("Hashing failed:", error);
+            return null;
+        }
+    }
+
+    /**
+     * Fetches the validation database from the server.
+     * @returns {Promise<Object>} JSON object containing all valid hashes.
+     */
+    async function fetchDatabase() {
+        try {
+            const response = await fetch(HASH_DB_URL);
+            if (!response.ok) {
+                throw new Error('Failed to load vault_hashes.json. Check server path.');
+            }
+            return await response.json();
+        } catch (error) {
+            console.error("Database fetch failed:", error);
+            document.getElementById('result').className = 'failure';
+            document.getElementById('result').innerHTML = 'ERROR: Data Vault Offline. Try again later.';
+            return null;
+        }
+    }
+
+    /**
+     * Main validation function.
+     */
+    async function checkCode() {
+        const codeInput = document.getElementById('codeInput').value.trim().toUpperCase();
+        const resultDiv = document.getElementById('result');
+        resultDiv.className = '';
+        resultDiv.innerHTML = 'Checking access...';
+
+        if (!codeInput) {
+            resultDiv.className = 'failure';
+            resultDiv.innerHTML = 'Please enter a code.';
+            return;
+        }
+
+        // 1. Hash the user input
+        const userHash = await hashCode(codeInput);
+        if (!userHash) {
+            resultDiv.className = 'failure';
+            resultDiv.innerHTML = 'System Error: Could not process code.';
+            return;
+        }
+
+        // 2. Fetch the secure hash database
+        const hashDB = await fetchDatabase();
+        if (!hashDB) {
+            return; // Error message already displayed in fetchDatabase
+        }
+
+        // 3. Validate
+        if (hashDB[userHash]) {
+            // Success!
+            resultDiv.className = 'success';
+            resultDiv.innerHTML = 'ACCESS GRANTED! Your code is valid. Download link for The Premonition is here: <a href="vault_content_download.zip" style="color: white;">[DOWNLOAD LYRIC BOOK]</a>';
+        } else {
+            // Failure
+            resultDiv.className = 'failure';
+            resultDiv.innerHTML = 'ACCESS DENIED. Code not found in The Premonition Vault. Check your input.';
+        }
+    }
+</script>
+
+</body>
+</html>
