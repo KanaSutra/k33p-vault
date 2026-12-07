@@ -14,16 +14,9 @@
       --neon-green: #00ff66;
       --neon-gold: #ffb700;
       --bg-dark: #07090e;
-      --panel-bg: rgba(13, 17, 23, 0.88);
+      --panel-bg: rgba(13, 17, 23, 0.90);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     body {
       background-color: var(--bg-dark);
       color: #fff;
@@ -35,341 +28,149 @@
       justify-content: center;
       overflow-x: hidden;
     }
-
-    /* Screen Frame & Video Viewport */
     .viewport-container {
       position: relative;
       width: 100vw;
       height: 100vh;
       max-width: 1280px;
-      max-height: 720px;
+      max-height: 760px;
       background: #000;
       overflow: hidden;
       border: 2px solid rgba(0, 243, 255, 0.25);
       box-shadow: 0 0 50px rgba(0, 243, 255, 0.15), inset 0 0 30px rgba(0, 0, 0, 0.8);
     }
-
     @media (min-width: 1280px) {
-      .viewport-container {
-        border-radius: 12px;
-        margin: 20px 0;
-        height: 80vh;
-      }
+      .viewport-container { border-radius: 12px; margin: 20px 0; height: 85vh; }
     }
-
-    /* Video Player Layer */
-    #cinema-player {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      background: #000;
-    }
-
-    /* HUD Overlay Layer */
+    #cinema-player { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
     .hud-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-      z-index: 10;
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px; z-index: 10;
     }
-
     .scanlines {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
-      background-size: 100% 3px, 4px 100%;
-      pointer-events: none;
-      z-index: 12;
+      background-size: 100% 3px, 4px 100%; pointer-events: none; z-index: 12;
     }
-
     .hud-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Orbitron', monospace;
-      font-size: 13px;
-      letter-spacing: 2px;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 8px var(--neon-cyan);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Orbitron', monospace; font-size: 12px; letter-spacing: 2px;
+      color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); gap: 10px; flex-wrap: wrap;
     }
-
     .hud-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 243, 255, 0.1);
-      padding: 6px 14px;
-      border: 1px solid var(--neon-cyan);
-      border-radius: 4px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0, 243, 255, 0.1); padding: 6px 14px;
+      border: 1px solid var(--neon-cyan); border-radius: 4px;
     }
-
     .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--neon-cyan);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--neon-cyan);
-      animation: pulse 1s infinite alternate;
+      width: 8px; height: 8px; background: var(--neon-cyan); border-radius: 50%;
+      box-shadow: 0 0 10px var(--neon-cyan); animation: pulse 1s infinite alternate;
     }
-
-    @keyframes pulse {
-      from { opacity: 0.3; }
-      to { opacity: 1; }
-    }
-
-    /* Interactive Terminal Overlay (Center) */
+    @keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
     .interactive-gate {
-      position: absolute;
-      inset: 0;
-      background: rgba(5, 7, 12, 0.82);
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 20;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-      pointer-events: auto;
+      position: absolute; inset: 0; background: rgba(5, 7, 12, 0.84); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 20; padding: 16px; overflow-y: auto;
+      transition: opacity 0.4s ease, visibility 0.4s ease; pointer-events: auto;
     }
-
-    .interactive-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    .interactive-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .terminal-box {
-      width: 90%;
-      max-width: 440px;
-      background: var(--panel-bg);
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 35px rgba(0, 243, 255, 0.25);
-      border-radius: 10px;
-      padding: 30px;
-      text-align: center;
+      width: 95%; max-width: 500px; background: var(--panel-bg);
+      border: 2px solid var(--neon-cyan); box-shadow: 0 0 35px rgba(0, 243, 255, 0.25);
+      border-radius: 10px; padding: 22px; text-align: center;
     }
-
     .terminal-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
-      color: #fff;
-      letter-spacing: 3px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif; font-size: 18px; color: #fff;
+      letter-spacing: 3px; margin-bottom: 4px; text-transform: uppercase;
     }
-
-    .terminal-subtitle {
-      font-size: 13px;
-      color: #8fa0be;
-      margin-bottom: 22px;
-      letter-spacing: 1px;
-    }
-
+    .terminal-subtitle { font-size: 12px; color: #8fa0be; margin-bottom: 14px; letter-spacing: 1px; }
     .code-display {
-      width: 100%;
-      height: 52px;
-      background: rgba(0, 0, 0, 0.75);
-      border: 1.5px solid rgba(0, 243, 255, 0.4);
-      border-radius: 6px;
-      color: var(--neon-cyan);
-      font-family: 'Orbitron', monospace;
-      font-size: 24px;
-      letter-spacing: 8px;
-      text-align: center;
-      line-height: 52px;
-      margin-bottom: 20px;
-      box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
+      width: 100%; min-height: 48px; background: rgba(0, 0, 0, 0.8);
+      border: 1.5px solid rgba(0, 243, 255, 0.5); border-radius: 6px;
+      color: var(--neon-cyan); font-family: 'Orbitron', monospace; font-size: 20px;
+      letter-spacing: 5px; text-align: center; line-height: 48px; margin-bottom: 12px;
+      padding: 0 10px; overflow-x: auto; box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
     }
-
-    .keypad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+    .mode-switch-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .mode-tab {
+      flex: 1; background: rgba(18, 26, 38, 0.9); border: 1px solid rgba(0, 243, 255, 0.35);
+      color: #8fa0be; font-family: 'Orbitron', monospace; font-size: 11px;
+      letter-spacing: 1.5px; padding: 8px 6px; border-radius: 5px; cursor: pointer;
     }
-
+    .mode-tab.active {
+      background: rgba(0, 243, 255, 0.18); border-color: var(--neon-cyan);
+      color: var(--neon-cyan); font-weight: 800;
+    }
+    .keypad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .alpha-grid { display: none; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+    .alpha-grid.active { display: grid; }
+    .keypad-grid.hidden-pad { display: none; }
     .keypad-btn {
-      background: rgba(18, 26, 38, 0.9);
-      border: 1px solid rgba(0, 243, 255, 0.3);
-      color: #fff;
-      font-family: 'Orbitron', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      padding: 14px 0;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: rgba(18, 26, 38, 0.92); border: 1px solid rgba(0, 243, 255, 0.3);
+      color: #fff; font-family: 'Orbitron', monospace; font-size: 15px; font-weight: 700;
+      padding: 11px 0; border-radius: 6px; cursor: pointer; transition: all 0.12s ease;
     }
-
-    .keypad-btn:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      box-shadow: 0 0 15px var(--neon-cyan);
-      transform: translateY(-2px);
-    }
-
+    .keypad-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); }
     .keypad-btn.action-btn {
-      background: rgba(255, 0, 85, 0.15);
-      border-color: var(--neon-pink);
-      color: var(--neon-pink);
+      background: rgba(255, 0, 85, 0.15); border-color: var(--neon-pink);
+      color: var(--neon-pink); font-size: 12px;
     }
-
-    .keypad-btn.action-btn:hover {
-      background: var(--neon-pink);
-      color: #fff;
-      box-shadow: 0 0 15px var(--neon-pink);
-    }
-
+    .keypad-btn.action-btn:hover { background: var(--neon-pink); color: #fff; }
     .submit-btn {
-      width: 100%;
-      background: linear-gradient(90deg, #00d2ff, var(--neon-cyan));
-      border: none;
-      color: #000;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 2px;
-      padding: 15px;
-      border-radius: 6px;
-      cursor: pointer;
-      box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
-      transition: all 0.2s ease;
+      width: 100%; background: linear-gradient(90deg, #00d2ff, var(--neon-cyan));
+      border: none; color: #000; font-family: 'Orbitron', sans-serif; font-weight: 900;
+      font-size: 14px; letter-spacing: 2px; padding: 14px; border-radius: 6px;
+      cursor: pointer; box-shadow: 0 0 25px rgba(0, 243, 255, 0.4); transition: all 0.2s ease;
     }
-
-    .submit-btn:hover {
-      transform: scale(1.02);
-      box-shadow: 0 0 35px var(--neon-cyan);
-    }
-
-    /* Post-Sequence Modals */
+    .submit-btn:hover { transform: scale(1.01); box-shadow: 0 0 35px var(--neon-cyan); }
     .modal-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(7, 9, 14, 0.92);
-      backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 30;
-      padding: 24px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-      pointer-events: none;
+      position: absolute; inset: 0; background: rgba(7, 9, 14, 0.92); backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 30; padding: 24px; opacity: 0; visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease; pointer-events: none;
     }
-
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    /* Failure Modal */
+    .modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
     .busted-card {
-      border: 2px solid var(--neon-pink);
-      box-shadow: 0 0 45px rgba(255, 0, 85, 0.35);
-      max-width: 460px;
-      width: 100%;
-      background: var(--panel-bg);
-      border-radius: 10px;
-      padding: 30px;
-      text-align: center;
+      border: 2px solid var(--neon-pink); box-shadow: 0 0 45px rgba(255, 0, 85, 0.35);
+      max-width: 460px; width: 100%; background: var(--panel-bg);
+      border-radius: 10px; padding: 30px; text-align: center;
     }
-
     .busted-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 26px;
-      color: var(--neon-pink);
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-      text-shadow: 0 0 15px var(--neon-pink);
+      font-family: 'Orbitron', sans-serif; font-size: 26px; color: var(--neon-pink);
+      letter-spacing: 3px; margin-bottom: 12px; text-shadow: 0 0 15px var(--neon-pink);
     }
-
-    /* VIP Reward Panel (Victory) */
     .reward-card {
-      border: 2px solid var(--neon-green);
-      box-shadow: 0 0 50px rgba(0, 255, 102, 0.3);
-      max-width: 620px;
-      width: 100%;
-      background: var(--panel-bg);
-      border-radius: 12px;
-      padding: 32px;
-      text-align: center;
+      border: 2px solid var(--neon-green); box-shadow: 0 0 50px rgba(0, 255, 102, 0.3);
+      max-width: 620px; width: 100%; background: var(--panel-bg); border-radius: 12px;
+      padding: 28px; text-align: center; max-height: 92vh; overflow-y: auto;
     }
-
     .reward-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 26px;
-      color: var(--neon-green);
-      letter-spacing: 3px;
-      margin-bottom: 8px;
-      text-shadow: 0 0 15px var(--neon-green);
+      font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--neon-green);
+      letter-spacing: 3px; margin-bottom: 8px; text-shadow: 0 0 15px var(--neon-green);
     }
-
-    .reward-desc {
-      color: #a7bed3;
-      font-size: 15px;
-      margin-bottom: 24px;
-    }
-
+    .reward-desc { color: #a7bed3; font-size: 15px; margin-bottom: 20px; }
     .exclusive-stream {
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(0, 243, 255, 0.2);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 24px;
-      text-align: left;
+      background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(0, 243, 255, 0.2);
+      border-radius: 8px; padding: 14px; margin-bottom: 20px; text-align: left;
     }
-
     .stream-header {
-      font-size: 12px;
-      font-family: 'Orbitron', monospace;
-      color: var(--neon-cyan);
-      margin-bottom: 10px;
-      letter-spacing: 1px;
+      font-size: 12px; font-family: 'Orbitron', monospace; color: var(--neon-cyan);
+      margin-bottom: 8px; letter-spacing: 1px;
     }
-
-    audio {
-      width: 100%;
-      outline: none;
-      filter: invert(1) hue-rotate(180deg);
-    }
-
+    audio { width: 100%; outline: none; filter: invert(1) hue-rotate(180deg); }
     .btn-return {
-      display: inline-block;
-      background: transparent;
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2px;
-      padding: 12px 24px;
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
+      display: inline-block; background: transparent; border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 2px; padding: 12px 24px; border-radius: 4px;
+      cursor: pointer; text-decoration: none; transition: all 0.2s ease;
     }
-
-    .btn-return:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      box-shadow: 0 0 18px var(--neon-cyan);
-    }
+    .btn-return:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 18px var(--neon-cyan); }
   </style>
 </head>
 <body>
-
   <div class="viewport-container">
     <div class="scanlines"></div>
-
-    <!-- HUD Overlay -->
     <div class="hud-overlay">
       <div class="hud-header">
         <div class="hud-status-badge">
@@ -380,79 +181,137 @@
       </div>
     </div>
 
-    <!-- Video Viewport -->
     <video id="cinema-player" preload="auto" playsinline>
       <source src="wrong_code.mp4" type="video/mp4" />
     </video>
 
-    <!-- Keypad Input Gate -->
     <div class="interactive-gate" id="gate-terminal">
       <div class="terminal-box">
-        <h2 class="terminal-title">Vault Keypad Gate</h2>
-        <p class="terminal-subtitle">ENTER THE SECRET ACCESS CODE TO SUMMON ESCAPE PROTOCOL</p>
-        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px; text-align:left;">
-          <div style="font-family:'Orbitron', monospace; font-size:11px; letter-spacing:2px; color:var(--neon-cyan); text-align:center;">LOCKED INSIDE THE VAULT</div>
-          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:10px 12px; font-size:14px;">&#128272; UNLOCK 1 — VAULT-ONLY UNRELEASED TRACK (DOWNLOAD)</div>
-          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:10px 12px; font-size:14px;">&#128272; UNLOCK 2 — FREE BEAT / INSTRUMENTAL (DOWNLOAD)</div>
-          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:10px 12px; font-size:14px;">&#128272; UNLOCK 3 — 4K WALLPAPER &amp; ART PACK (DOWNLOAD)</div>
+        <h2 class="terminal-title">Vault Cipher Terminal</h2>
+        <p class="terminal-subtitle">ENTER NUMERIC OR ALPHANUMERIC ACCESS CODE (E.G. CHAMBER36)</p>
+
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px; text-align:left;">
+          <div style="font-family:'Orbitron', monospace; font-size:10px; letter-spacing:2px; color:var(--neon-cyan); text-align:center;">LOCKED INSIDE THE VAULT</div>
+          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:8px 10px; font-size:13px;">&#128272; UNLOCK 1 — VAULT-ONLY UNRELEASED TRACK (DOWNLOAD)</div>
+          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:8px 10px; font-size:13px;">&#128272; UNLOCK 2 — FREE BEAT / INSTRUMENTAL (DOWNLOAD)</div>
+          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:8px 10px; font-size:13px;">&#128272; UNLOCK 3 — 4K WALLPAPER &amp; ART PACK (DOWNLOAD)</div>
         </div>
-        
+
         <div class="code-display" id="display-input">----</div>
 
-        <div class="keypad-grid">
-          <button class="keypad-btn" onclick="pressKey('1')">1</button>
-          <button class="keypad-btn" onclick="pressKey('2')">2</button>
-          <button class="keypad-btn" onclick="pressKey('3')">3</button>
-          <button class="keypad-btn" onclick="pressKey('4')">4</button>
-          <button class="keypad-btn" onclick="pressKey('5')">5</button>
-          <button class="keypad-btn" onclick="pressKey('6')">6</button>
-          <button class="keypad-btn" onclick="pressKey('7')">7</button>
-          <button class="keypad-btn" onclick="pressKey('8')">8</button>
-          <button class="keypad-btn" onclick="pressKey('9')">9</button>
-          <button class="keypad-btn action-btn" onclick="clearInput()">CLR</button>
-          <button class="keypad-btn" onclick="pressKey('0')">0</button>
-          <button class="keypad-btn action-btn" onclick="deleteKey()">DEL</button>
+        <div class="mode-switch-row">
+          <button type="button" class="mode-tab active" id="tab-num" onclick="switchPad('num')">0-9 + 36TH</button>
+          <button type="button" class="mode-tab" id="tab-alpha" onclick="switchPad('alpha')">FULL A-Z + 0-9</button>
         </div>
 
-        <button class="submit-btn" onclick="verifyAccessCode()">TRANSMIT CODE</button>
-        <p style="margin-top:14px; font-size:13px; color:#8fa0be;">Don&apos;t have a code? <a href="https://www.k33pitr3almuzic.monster" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan);">Get yours at the Galaxy Gate &rarr;</a></p>
+        <div class="keypad-grid" id="num-pad">
+          <button type="button" class="keypad-btn" onclick="pressKey('1')">1</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('2')">2</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('3')">3</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('C')">C</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('4')">4</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('5')">5</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('6')">6</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('H')">H</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('7')">7</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('8')">8</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('9')">9</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('A')">A</button>
+
+          <button type="button" class="keypad-btn action-btn" onclick="clearInput()">CLR</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('0')">0</button>
+          <button type="button" class="keypad-btn action-btn" onclick="deleteKey()">DEL</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('M')">M</button>
+
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('B')">B</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('E')">E</button>
+          <button type="button" class="keypad-btn" style="color:var(--neon-cyan);" onclick="pressKey('R')">R</button>
+          <button type="button" class="keypad-btn" style="font-size:11px; color:var(--neon-gold);" onclick="switchPad('alpha')">MORE</button>
+        </div>
+
+        <div class="alpha-grid" id="alpha-pad">
+          <button type="button" class="keypad-btn" onclick="pressKey('A')">A</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('B')">B</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('C')">C</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('D')">D</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('E')">E</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('F')">F</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('G')">G</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('H')">H</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('I')">I</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('J')">J</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('K')">K</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('L')">L</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('M')">M</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('N')">N</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('O')">O</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('P')">P</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('Q')">Q</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('R')">R</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('S')">S</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('T')">T</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('U')">U</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('V')">V</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('W')">W</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('X')">X</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('Y')">Y</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('Z')">Z</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('3')">3</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('6')">6</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('1')">1</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('2')">2</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('4')">4</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('5')">5</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('7')">7</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('8')">8</button>
+          <button type="button" class="keypad-btn" onclick="pressKey('9')">9</button>
+
+          <button type="button" class="keypad-btn" onclick="pressKey('0')">0</button>
+          <button type="button" class="keypad-btn action-btn" style="grid-column: span 3;" onclick="clearInput()">CLR</button>
+          <button type="button" class="keypad-btn action-btn" style="grid-column: span 3;" onclick="deleteKey()">DEL</button>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="verifyAccessCode()">TRANSMIT CODE</button>
+        <p style="margin-top:12px; font-size:13px; color:#8fa0be;">Don&apos;t have a code? <a href="https://www.k33pitr3almuzic.monster" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan);">Get yours at the Galaxy Gate &rarr;</a></p>
       </div>
     </div>
 
-    <!-- Failure Screen: Wrong Code Sequence Completed -->
     <div class="modal-overlay" id="failure-modal">
       <div class="busted-card">
         <h2 class="busted-title">ACCESS DENIED</h2>
         <p style="color: #c3cad5; margin-bottom: 20px;">The interceptors locked onto the Mustang GT signal before the override was validated.</p>
         <p style="color: #c3cad5; margin-bottom: 20px;">Wrong code &mdash; try again, or <a href="https://www.k33pitr3almuzic.monster" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan);">get your code at the Galaxy Gate</a>.</p>
-        <button class="submit-btn" style="background: var(--neon-pink); color: #fff;" onclick="resetTerminal()">RE-ATTEMPT ESCAPE</button>
+        <button type="button" class="submit-btn" style="background: var(--neon-pink); color: #fff;" onclick="resetTerminal()">RE-ATTEMPT ESCAPE</button>
       </div>
     </div>
 
-    <!-- Victory Screen: Right Code Sequence Completed -->
     <div class="modal-overlay" id="victory-modal">
       <div class="reward-card">
         <h2 class="reward-title">ESCAPE ACCOMPLISHED</h2>
-        <p class="reward-desc">Authorities neutralised by the Rex. Vault access unlocked for Kama Sutra King exclusives.</p>
+        <p class="reward-desc" id="victory-subtitle">Authorities neutralised by the Rex. Vault access unlocked for Kama Sutra King exclusives.</p>
 
-        <!-- Instant Unlocked Vault Pack Direct Download -->
         <div style="border: 2px solid var(--neon-cyan); background: rgba(0, 243, 255, 0.05); border-radius: 8px; flex-direction: column; gap: 12px; text-align: center; padding: 20px; display: flex; margin-bottom: 18px;">
           <div>
             <div style="font-size: 11px; color: var(--neon-cyan); letter-spacing: 2px; font-weight: 800;">UNLOCKED VIP ACCESS PASS</div>
-            <div style="font-family: 'Orbitron', sans-serif; font-size: 18px; color: #fff; margin-top: 4px;">UNRELEASED AUDIO & ART PACK</div><div style="font-size: 13px; color: #a7bed3; margin-top: 8px;">1. Vault-only unreleased track &nbsp;·&nbsp; 2. Free beat / instrumental &nbsp;·&nbsp; 3. 4K wallpaper &amp; art pack</div>
+            <div style="font-family: 'Orbitron', sans-serif; font-size: 18px; color: #fff; margin-top: 4px;">UNRELEASED AUDIO &amp; ART PACK</div>
+            <div style="font-size: 13px; color: #a7bed3; margin-top: 8px;">1. Vault-only unreleased track &nbsp;&middot;&nbsp; 2. Free beat / instrumental &nbsp;&middot;&nbsp; 3. 4K wallpaper &amp; art pack</div>
           </div>
           <a href="exclusive-vault-pack.zip" download style="display: inline-block; background: var(--neon-cyan); color: #000; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 2px; padding: 12px 24px; border-radius: 4px; text-decoration: none; box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);">
             DOWNLOAD VAULT PACK (.ZIP) &darr;
           </a>
         </div>
 
-        <!-- Merch Store CTA Button (Updated URL) -->
         <a href="https://merch.k33pitr3almuzic.monster" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; background:linear-gradient(90deg, #ffb700, #ff8800); color:#000; text-decoration:none; font-family:'Orbitron', sans-serif; font-weight:900; font-size:14px; letter-spacing:2px; padding:14px; border-radius:6px; margin-bottom: 20px; box-shadow:0 0 25px rgba(255,183,0,0.45);">
           <span>CLAIM MERCH AT OFFICIAL STORE</span>
           <span style="font-size:11px; color:#000; font-weight:700;">merch.k33pitr3almuzic.monster &rarr;</span>
         </a>
 
-        <!-- Exclusive Music Stream -->
         <div class="exclusive-stream">
           <div class="stream-header">NOW PLAYING: UNRELEASED VIP VAULT LEAK</div>
           <audio id="vault-audio" controls controlsList="nodownload" oncontextmenu="return false;">
@@ -464,13 +323,11 @@
         <a href="https://www.k33pitr3almuzic.monster" class="btn-return">VISIT OFFICIAL K33P iT R3AL HUB</a>
       </div>
     </div>
-
   </div>
 
   <script>
-    const FALLBACK_CODES = ["1236", "420", "2026", "777", "1992"];
+    const FALLBACK_CODES = ["1236", "420", "2026", "777", "1992", "CHAMBER36", "36CHAMBER", "363636"];
     let vaultHashSet = new Set();
-
     let currentInput = "";
     const displayElement = document.getElementById("display-input");
     const terminal = document.getElementById("gate-terminal");
@@ -478,6 +335,24 @@
     const hudStatus = document.getElementById("hud-status");
     const failureModal = document.getElementById("failure-modal");
     const victoryModal = document.getElementById("victory-modal");
+
+    function switchPad(mode) {
+      const numPad = document.getElementById("num-pad");
+      const alphaPad = document.getElementById("alpha-pad");
+      const tabNum = document.getElementById("tab-num");
+      const tabAlpha = document.getElementById("tab-alpha");
+      if (mode === "alpha") {
+        numPad.classList.add("hidden-pad");
+        alphaPad.classList.add("active");
+        tabNum.classList.remove("active");
+        tabAlpha.classList.add("active");
+      } else {
+        numPad.classList.remove("hidden-pad");
+        alphaPad.classList.remove("active");
+        tabNum.classList.add("active");
+        tabAlpha.classList.remove("active");
+      }
+    }
 
     function extractHexHashes(data) {
       const found = [];
@@ -500,120 +375,80 @@
     async function sha256Hex(text) {
       const enc = new TextEncoder().encode(text);
       const buf = await crypto.subtle.digest("SHA-256", enc);
-      return Array.from(new Uint8Array(buf))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
     async function loadVaultHashes() {
       try {
         const res = await fetch("vault_hashes.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        extractHexHashes(data).forEach((h) => vaultHashSet.add(h));
+        if (res.ok) {
+          const data = await res.json();
+          extractHexHashes(data).forEach((h) => vaultHashSet.add(h));
+        }
       } catch (err) {
         console.warn("Could not load vault_hashes.json:", err);
       }
-
       for (const code of FALLBACK_CODES) {
         vaultHashSet.add(await sha256Hex(code.toUpperCase()));
       }
     }
-
     loadVaultHashes();
 
     function updateDisplay() {
       displayElement.textContent = currentInput ? currentInput : "----";
     }
-
     function pressKey(ch) {
       const clean = String(ch).toUpperCase().replace(/[^A-Z0-9-]/g, "");
       if (!clean) return;
-      if (currentInput.length < 24) {
-        currentInput += clean;
-        updateDisplay();
-      }
+      if (currentInput.length < 24) { currentInput += clean; updateDisplay(); }
     }
-
-    function clearInput() {
-      currentInput = "";
-      updateDisplay();
-    }
-
-    function deleteKey() {
-      currentInput = currentInput.slice(0, -1);
-      updateDisplay();
-    }
+    function clearInput() { currentInput = ""; updateDisplay(); }
+    function deleteKey() { currentInput = currentInput.slice(0, -1); updateDisplay(); }
 
     window.addEventListener("keydown", (e) => {
       if (terminal.classList.contains("hidden")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (/^[a-zA-Z0-9-]$/.test(e.key)) {
-        e.preventDefault();
-        pressKey(e.key);
-      } else if (e.key === "Backspace") {
-        e.preventDefault();
-        deleteKey();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        verifyAccessCode();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        clearInput();
-      }
+      if (/^[a-zA-Z0-9-]$/.test(e.key)) { e.preventDefault(); pressKey(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); deleteKey(); }
+      else if (e.key === "Enter") { e.preventDefault(); verifyAccessCode(); }
+      else if (e.key === "Escape") { e.preventDefault(); clearInput(); }
     });
 
     async function verifyAccessCode() {
       const raw = currentInput.trim().toUpperCase();
       if (!raw) return;
-
-      const candidates = new Set([
-        raw,
-        raw.replace(/-/g, ""),
-      ]);
-
+      const candidates = new Set([raw, raw.replace(/-/g, "")]);
       let isCorrect = false;
       for (const candidate of candidates) {
         const digest = await sha256Hex(candidate);
-        if (vaultHashSet.has(digest)) {
-          isCorrect = true;
-          break;
-        }
+        if (vaultHashSet.has(digest)) { isCorrect = true; break; }
       }
-
       terminal.classList.add("hidden");
-
-      if (isCorrect) {
-        triggerRightCodeSequence();
-      } else {
-        triggerWrongCodeSequence();
-      }
+      if (isCorrect) { triggerRightCodeSequence(raw); }
+      else { triggerWrongCodeSequence(); }
     }
 
     function triggerWrongCodeSequence() {
       hudStatus.textContent = "ALERT // INVALID OVERRIDE DETECTED";
       hudStatus.style.color = "var(--neon-pink)";
-
       cinemaPlayer.src = "wrong_code.mp4";
       cinemaPlayer.currentTime = 0;
       cinemaPlayer.play();
-
-      cinemaPlayer.onended = () => {
-        failureModal.classList.add("active");
-      };
+      cinemaPlayer.onended = () => { failureModal.classList.add("active"); };
     }
 
-    function triggerRightCodeSequence() {
-      hudStatus.textContent = "CONFIRMED // APEX BACKUP SUMMONED";
+    function triggerRightCodeSequence(matchedCode) {
+      hudStatus.textContent = "CONFIRMED // 36TH CHAMBER OVERRIDE ACCEPTED";
       hudStatus.style.color = "var(--neon-green)";
-
+      if (matchedCode === "CHAMBER36" || matchedCode === "36CHAMBER" || matchedCode === "363636") {
+        document.getElementById("victory-subtitle").textContent =
+          "36th Chamber transmission decrypted. Authorities neutralised by the Rex — Kama Sutra King exclusives unlocked.";
+      }
       cinemaPlayer.src = "right_code.mp4";
       cinemaPlayer.currentTime = 0;
       cinemaPlayer.play();
-
       cinemaPlayer.onended = () => {
         victoryModal.classList.add("active");
-
         const track = document.getElementById("vault-audio");
         if (track) {
           track.currentTime = 0;
@@ -627,20 +462,13 @@
       victoryModal.classList.remove("active");
       currentInput = "";
       updateDisplay();
-
       const track = document.getElementById("vault-audio");
-      if (track) {
-        track.pause();
-        track.currentTime = 0;
-      }
-
+      if (track) { track.pause(); track.currentTime = 0; }
       hudStatus.textContent = "STANDBY // ESCAPE OVERRIDE READY";
       hudStatus.style.color = "var(--neon-cyan)";
-
       cinemaPlayer.src = "wrong_code.mp4";
       cinemaPlayer.currentTime = 0;
       cinemaPlayer.pause();
-
       terminal.classList.remove("hidden");
     }
   </script>

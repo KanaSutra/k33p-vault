@@ -253,5 +253,17 @@
       "sha256": "8c3198acedb8fec2083621cb24feee243ce53bfebe2b72ab25bf67c2aad40d3e",
       "claimed": false
     }
-  ]
+  ],
+  "e90518818499c44c8a448229de9cd618ffb07fe8853230a27328b9175e7851e0": {
+    "code": "CHAMBER36",
+    "campaign": "Straight Outta the 36th Chamber"
+  },
+  "1dc7200f3562f0062b36cdb056dcab560702e6d08f6a3679fbc157b9353aeca1": {
+    "code": "36CHAMBER",
+    "campaign": "Straight Outta the 36th Chamber"
+  },
+  "cd4b0bba7f67328dcff29180fb217d06f0d3a43a95ed32d175797b60e3216f83": {
+    "code": "363636",
+    "campaign": "Straight Outta the 36th Chamber"
+  }
 }
